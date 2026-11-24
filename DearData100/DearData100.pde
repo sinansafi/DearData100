@@ -1,4 +1,3 @@
-
 ArrayList<Observation> observations = new ArrayList<Observation>();
 Observation selected = null;
 
