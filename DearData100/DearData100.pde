@@ -83,7 +83,24 @@ void loadData() {
 void addObservation(int id, String date, String category, String description) {
   observations.add(new Observation(id, date, category, description));
 }
-  
+// HEADING
+
+void drawHeading() {
+  fill(47, 58, 47);
+  textAlign(LEFT);
+  textSize(30);
+  text("WHAT I SEE", 40, 55);
+  text("ON MY WALKS.", 40, 88);
+
+  fill(120);
+  textSize(13);
+  text("A visual diary of everyday observations", 42, 115);
+
+  stroke(190, 180, 159);
+  line(40, 140, 960, 140);
+  noStroke();
+}
+
   
 // OBSERVATION CLASS
 
