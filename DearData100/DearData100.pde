@@ -17,6 +17,39 @@ color nature = color(91, 145, 100);
 color people = color(174, 112, 151);
 color animals = color(220, 153, 65);
 
+
+void setup() {
+  size(1000, 700);
+  smooth();
+  surface.setTitle("Walking Through the Ordinary");
+  loadData();
+}
+
+void draw() {
+  background(247, 243, 232);
+
+  drawHeading();
+  drawLegend();
+
+  updateScroll();
+
+  // Observation viewing area
+  clip(35, 205, 670, 455);
+
+  drawRoute();
+  drawObservations();
+
+  noClip();
+
+  // Fixed details panel
+  drawPanel();
+
+  fill(120);
+  textSize(10);
+  textAlign(LEFT);
+  text("SCROLL TO EXPLORE", 45, 675);
+}
+
 // OBSERVATION CLASS
 
 class Observation {
