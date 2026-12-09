@@ -29,7 +29,7 @@ void draw() {
   background(247, 243, 232);
 
   drawHeading();
-  drawLegend();
+  drawLabels();
 
   updateScroll();
 
@@ -101,6 +101,25 @@ void drawHeading() {
   noStroke();
 }
 
+//CATEGORY LABELS
+
+void drawLabels() {
+  drawLabelsItem(transport, "TRANSPORT", 55, 175);
+  drawLabelsItem(nature, "NATURE", 220, 175);
+  drawLabelsItem(people, "PEOPLE", 350,175);
+  drawLabelsItem(animals, "ANIMALS", 470, 175);
+}
+
+void drawLabelsItem(color c, String label, int x, int y) {
+  fill(c);
+  ellipse(x, y, 12, 12);
+  
+  fill(60);
+  textSize(11);
+  textAlign(LEFT);
+  text(label, x + 12, y + 4);
+}
+  
   
 // OBSERVATION CLASS
 
