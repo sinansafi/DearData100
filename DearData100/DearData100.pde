@@ -162,6 +162,99 @@ void drawObservations() {
     item.display();
   }
 }
+
+// CATEGORY COLOURS
+
+color categoryColour(String category) {
+  if (category.equals("transport")) return transport;
+  if (category.equals("nature")) return nature;
+  if (category.equals("people")) return people;
+  if (category.equals("animals")) return animals;
+
+  return color(130);
+}
+
+// CATEGORY STATISTICS
+
+int countCategory(String category) {
+  int total = 0;
+
+  for (Observation item : observations) {
+    if (item.category.equals(category)) {
+      total++;
+    }
+  }
+
+  return total;
+}
+
+// DETAILS PANEL
+
+void drawPanel() {
+  fill(255, 252, 243);
+  noStroke();
+  rect(730, 210, 230, 390, 12);
+
+  fill(47, 58, 47);
+  textSize(16);
+  textAlign(LEFT);
+  text("FIELD NOTES", 750, 245);
+
+  textSize(32);
+  text(observations.size(), 750, 290);
+
+  fill(120);
+  textSize(10);
+  text("TOTAL OBSERVATIONS", 752, 310);
+
+  drawStat("TRANSPORT", transport, countCategory("transport"), 350);
+  drawStat("NATURE", nature, countCategory("nature"), 385);
+  drawStat("PEOPLE", people, countCategory("people"), 420);
+  drawStat("ANIMALS", animals, countCategory("animals"), 455);
+
+  stroke(210, 200, 181);
+  line(750, 480, 940, 480);
+  noStroke();
+
+  if (selected != null) {
+    drawSelected();
+  }
+}
+
+void drawStat(String label, color c, int total, int y) {
+  fill(c);
+  ellipse(755, y - 4, 9, 9);
+
+  fill(70);
+  textSize(10);
+  textAlign(LEFT);
+  text(label, 770, y);
+
+  textAlign(RIGHT);
+  text(total, 930, y);
+}
+
+// SELECTED OBSERVATION
+
+void drawSelected() {
+  fill(categoryColour(selected.category));
+  textAlign(LEFT);
+  textSize(11);
+  text("OBSERVATION #" + selected.id, 750, 515);
+
+  fill(47, 58, 47);
+  textSize(14);
+  text(selected.category.toUpperCase(), 750, 545);
+
+  fill(120);
+  textSize(11);
+  text(selected.date, 750, 570);
+
+  fill(60);
+  textSize(12);
+  textAlign(LEFT, TOP);
+  text(selected.description, 750, 580, 190, 65);
+}
   
 // OBSERVATION CLASS
 
