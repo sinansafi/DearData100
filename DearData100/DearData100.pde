@@ -21,7 +21,7 @@ color animals = color(220, 153, 65);
 void setup() {
   size(1000, 700);
   smooth();
-  surface.setTitle("Walking Through the Ordinary");
+  surface.setTitle("Walking Outside");
   loadData();
 }
 
@@ -94,7 +94,7 @@ void drawHeading() {
 
   fill(120);
   textSize(13);
-  text("A visual diary of everyday observations", 42, 115);
+  text("A visual diagram of everyday observations", 42, 115);
 
   stroke(190, 180, 159);
   line(40, 140, 960, 140);
