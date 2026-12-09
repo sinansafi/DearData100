@@ -1,4 +1,3 @@
-
 import processing.event.*;
 
 ArrayList<Observation> observations = new ArrayList<Observation>();
