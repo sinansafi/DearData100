@@ -255,6 +255,29 @@ void drawSelected() {
   textAlign(LEFT, TOP);
   text(selected.description, 750, 580, 190, 65);
 }
+// CLICK INTERACTION
+
+void mousePressed() {
+  if (mouseX < 35 || mouseX > 705 || mouseY <205 || mouseY > 660) {
+    return;
+  }
+  selected = null;
+
+  for (Observation item : observations) {
+    if (dist(mouseX, mouseY, item.x, item.y) < 22) {
+      selected = item;
+      break;
+    }
+  }
+}
+
+// Scrolling Mouse
+void mouseWheel (MouseEvent event) {
+  if (mouseX >= 35 && mouseX <= 705 && mouseY >= 205 && mouseY <= 660) {
+    scrollOffset += event.getCount() * 40;
+    scrollOffset += constrain(scrollOffset, 0, maxScroll);
+  }
+}
   
 // OBSERVATION CLASS
 
