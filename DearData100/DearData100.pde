@@ -295,4 +295,26 @@ class Observation {
     this.category = category;
     this.description = description;
   }
+
+  void display() {
+    color accent = categoryColour(category);
+    
+    if (selected == this) {
+      fill(accent, 70);
+      noStroke();
+      ellipse(x, y, 50, 50);
+    }
+  
+    fill(255);
+    noStroke();
+    ellipse(x, y, 36, 36);
+  
+    fill(accent);
+    ellipse(x, y, 27, 27);
+  
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(11);
+    text(id, x, y);
+  }
 }
