@@ -81,6 +81,28 @@ void loadData() {
   addObservation(27, "06-12-2026", "nature", "leaves falling of the tree");
   addObservation(28, "06-12-2026", "transport", "bus stopping at bus stop");
   addObservation(29, "06-12-2026", "animals", "birds on tree branches");
+    addObservation(30, "07-12-2026", "people", "person carrying shopping bags to car");
+  addObservation(31, "07-12-2026", "nature", "leaves flying around by wind");
+  addObservation(32, "07-12-2026", "transport", "cars waiting at traffic");
+  addObservation(33, "07-12-2026", "animals", "squirrel climbing tree");
+  addObservation(34, "07-12-2026", "people", "person walking a dog in the park");
+  addObservation(35, "07-12-2026", "nature", "tree branches swaying in strong wind");
+  addObservation(36, "07-12-2026", "transport", "train approaching a railway platform");
+  addObservation(37, "07-12-2026", "animals", "bird picking food from the ground");
+  addObservation(38, "07-12-2026", "people", "person loading groceries into a shopping trolley");
+  addObservation(39, "07-12-2026", "nature", "flowers moving gently in the breeze");
+  addObservation(40, "07-12-2026", "transport", "bicycle parked beside a pavement");
+  addObservation(41, "07-12-2026", "animals", "cat walking along a garden fence");
+  addObservation(42, "07-12-2026", "people", "person waiting to cross the road");
+  addObservation(43, "07-12-2026", "nature", "fallen leaves covering a footpath");
+  addObservation(44, "07-12-2026", "transport", "delivery van reversing into a parking space");
+  addObservation(45, "07-12-2026", "animals", "dog walking around the park");
+  addObservation(46, "07-12-2026", "people", "person carrying a backpack while walking");
+  addObservation(47, "07-12-2026", "nature", "tree leaves falling onto the pavement");
+  addObservation(48, "07-12-2026", "transport", "motorcycle passing through a street");
+  addObservation(49, "07-12-2026", "animals", "pigeon walking on floor");
+  addObservation(50, "07-12-2026", "people", "person pushing a baby stroller");
+  addObservation(51, "07-12-2026", "nature", "grass moving in the wind");
 }
 
 void addObservation(int id, String date, String category, String description) {
