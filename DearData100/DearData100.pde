@@ -72,12 +72,15 @@ void loadData() {
   addObservation(18, "03-11-2026", "nature", "Plants growing beside wall");
   addObservation(19, "03-11-2026", "transport", "Car parked in driveway");
   addObservation(20, "03-11-2026", "animals", "Cat walking on pavement");
-
   addObservation(21, "04-11-2026", "people", "Person pushing a shopping trolley");
   addObservation(22, "04-11-2026", "nature", "Flowers growing beside pavement");
   addObservation(23, "04-11-2026", "transport", "Delivery van parked outside a house");
   addObservation(24, "04-11-2026", "animals", "Cat walking on grass with owner");
   addObservation(25, "04-11-2026", "transport", "Bus driving on main road");
+  addObservation(26, "06-12-2026", "people", "person waiting in queue");
+  addObservation(27, "06-12-2026", "nature", "leaves falling of the tree");
+  addObservation(28, "06-12-2026", "transport", "bus stopping at bus stop");
+  addObservation(29, "06-12-2026", "animals", "birds on tree branches");
 }
 
 void addObservation(int id, String date, String category, String description) {
@@ -127,11 +130,11 @@ float getX(int i) {
 }
 
 float getY(int i) {
-  return 240 + (i / 5) * 100;
+  return 240 + (i / 5) * 100 - scrollOffset;
 }
 
 void updateScroll() {
-  int rows = (int) ceil(observations.size() / 5.9);
+  int rows = (int) ceil(observations.size() / 5.0);
   float ContentHeight = rows * 100;
   maxScroll = max(0, ContentHeight - 420);
   scrollOffset = constrain(scrollOffset, 0, maxScroll);
@@ -273,7 +276,8 @@ void mousePressed() {
 
 // Scrolling Mouse
 void mouseWheel (MouseEvent event) {
-  if (mouseX >= 35 && mouseX <= 705 && mouseY >= 205 && mouseY <= 660) {
+  if (mouseX >= 35 && mouseX <= 705 && 
+      mouseY >= 205 && mouseY <= 660) {
     scrollOffset += event.getCount() * 40;
     scrollOffset += constrain(scrollOffset, 0, maxScroll);
   }
