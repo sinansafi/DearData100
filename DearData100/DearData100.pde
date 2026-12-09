@@ -149,6 +149,19 @@ void drawRoute() {
   strokeWeight(1);
   noStroke();
 }
+
+// DISPLAY OBSERVATIONS
+
+void drawObservations() {
+  for (int i = 0; i < observations.size(); i++) {
+    Observation item = observations.get(i);
+
+    item.x = getX(i);
+    item.y = getY(i);
+
+    item.display();
+  }
+}
   
 // OBSERVATION CLASS
 
