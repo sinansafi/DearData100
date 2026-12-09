@@ -301,7 +301,7 @@ void mouseWheel (MouseEvent event) {
   if (mouseX >= 35 && mouseX <= 705 && 
       mouseY >= 205 && mouseY <= 660) {
     scrollOffset += event.getCount() * 40;
-    scrollOffset += constrain(scrollOffset, 0, maxScroll);
+    scrollOffset = constrain(scrollOffset, 0, maxScroll);
   }
 }
   
