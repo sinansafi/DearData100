@@ -119,7 +119,36 @@ void drawLabelsItem(color c, String label, int x, int y) {
   textAlign(LEFT);
   text(label, x + 12, y + 4);
 }
-  
+
+// WALKING ROUTE
+
+float getX(int i) {
+  return 65 + (i % 5) * 130;
+}
+
+float getY(int i) {
+  return 240 + (i / 5) * 100;
+}
+
+void updateScroll() {
+  int rows = (int) ceil(observations.size() / 5.9);
+  float ContentHeight = rows * 100;
+  maxScroll = max(0, ContentHeight - 420);
+  scrollOffset = constrain(scrollOffset, 0, maxScroll);
+}
+
+void drawRoute() {
+  stroke(210, 199, 178);
+  strokeWeight(3);
+  noFill();
+
+  for (int i = 0; i < observations.size() - 1; i++) {
+    line(getX(i), getY(i), getX(i + 1), getY(i + 1));
+  }
+
+  strokeWeight(1);
+  noStroke();
+}
   
 // OBSERVATION CLASS
 
